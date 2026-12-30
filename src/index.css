@@ -1,0 +1,299 @@
+@import 'tailwindcss';
+
+/* `static`: luôn xuất đủ biến vì data/config.ts và SVG dùng qua var(). */
+@theme static {
+  --color-lacquer: #1a0f0d;
+  --color-wine: #3a1412;
+  --color-vermilion: #c8102e;
+  --color-vermilion-deep: #8e0b20;
+  --color-gold: #d4a437;
+  --color-gold-deep: #8a6420;
+  --color-ivory: #f5e9d3;
+  --color-jade: #3fa37c;
+  --color-porcelain: #3b7dd8;
+  --color-violet: #9b59b6;
+
+  --font-title: 'Noto Serif', Georgia, serif;
+  --font-han: 'Noto Serif TC', 'PMingLiU', serif;
+  --font-body: 'Be Vietnam Pro', system-ui, sans-serif;
+}
+
+:root {
+  --card-width: 7.5rem;
+  --card-gap: 0.625rem;
+  color-scheme: dark;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --card-width: 9rem;
+    --card-gap: 0.75rem;
+  }
+}
+
+body {
+  background: var(--color-lacquer);
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+}
+
+button,
+label {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible,
+.plaque:has(:focus-visible) {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Vàng kim không đủ tương phản trên giấy ngà của cuộn thư. */
+.scroll-paper :focus-visible {
+  outline-color: var(--color-lacquer);
+}
+
+/* ---------- Trang trí ---------- */
+
+.fret {
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='16'%3E%3Cpath d='M0 14.5h17V1.5H3v9h9v-5H7' fill='none' stroke='%23d4a437' stroke-width='1.5'/%3E%3Cpath d='M17 14.5h3' stroke='%23d4a437' stroke-width='1.5'/%3E%3C/svg%3E")
+    repeat-x center;
+}
+
+.clouds {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='220' fill='none' stroke='%23d4a437' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M20 80h96a18 18 0 1 0-16-26 26 26 0 0 0-50-4 17 17 0 1 0-8 26M66 62a9 9 0 1 1 9 9M108 62a7 7 0 1 0-7 7M44 92h50'/%3E%3Cpath d='M180 180h96a18 18 0 1 0-16-26 26 26 0 0 0-50-4 17 17 0 1 0-8 26M226 162a9 9 0 1 1 9 9M268 162a7 7 0 1 0-7 7M204 192h50'/%3E%3C/svg%3E");
+  opacity: 0.06;
+}
+
+.lantern {
+  transform-origin: top center;
+  animation: sway 5s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+/* ---------- Thẻ gỗ chọn buổi/nước ---------- */
+
+.plaque {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 3rem;
+  border: 1px solid var(--color-gold-deep);
+  border-radius: 3px;
+  background: var(--color-wine);
+  transition: transform 150ms ease-out;
+}
+
+/* Dây treo nối thẻ với thanh ngang phía trên. */
+.plaque::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  width: 40%;
+  height: 0.75rem;
+  border-inline: 1px solid var(--color-gold-deep);
+}
+
+.plaque:has(:checked) {
+  border-color: var(--color-gold);
+  background: var(--color-vermilion);
+  box-shadow: inset 0 0 0 2px var(--color-vermilion), inset 0 0 0 3px var(--color-gold);
+  font-weight: 600;
+  transform: translateY(3px);
+}
+
+fieldset:disabled .plaque {
+  cursor: not-allowed;
+}
+
+fieldset:disabled .plaque:not(:has(:checked)) {
+  opacity: 0.5;
+}
+
+/* ---------- Nút ---------- */
+
+.button {
+  min-height: 3rem;
+  padding: 0.5rem 1.5rem;
+  border: 1px solid var(--color-gold);
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.button-primary {
+  background: var(--color-vermilion);
+  color: var(--color-ivory);
+  box-shadow: 0 4px 0 var(--color-vermilion-deep);
+}
+
+.button-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--color-vermilion-deep);
+}
+
+.button-primary:disabled {
+  opacity: 0.5;
+}
+
+/* ---------- Rương ---------- */
+
+.chest-lid {
+  transform-origin: 50% 100px;
+  transition: transform 250ms ease-out;
+}
+
+.chest-light {
+  opacity: 0;
+  transition: opacity 250ms ease-out;
+}
+
+.stage:has(+ .actions .button-primary:enabled:hover) .chest-lid {
+  transform: translateY(-9px);
+}
+
+.stage:has(+ .actions .button-primary:enabled:hover) .chest-light {
+  opacity: 1;
+}
+
+/* ---------- Dải thẻ ---------- */
+
+.strip-window {
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.strip-track {
+  position: relative;
+  left: 50%;
+  display: flex;
+  gap: var(--card-gap);
+  width: max-content;
+  padding-block: 1rem;
+  /* Tính bằng CSS nên đổi kích thước màn hình giữa chừng vẫn dừng đúng thẻ. */
+  --step: calc(var(--card-width) + var(--card-gap));
+  --stop: calc(-1 * (var(--stop-index) * var(--step) + (0.5 + var(--stop-ratio)) * var(--card-width)));
+  transform: translateX(var(--stop));
+}
+
+.strip-track[data-spinning='true'] {
+  animation: spin-strip var(--spin-duration) cubic-bezier(0.12, 0.8, 0.15, 1) both;
+  will-change: transform;
+}
+
+@keyframes spin-strip {
+  from {
+    transform: translateX(calc(-4 * var(--step)));
+  }
+  to {
+    transform: translateX(var(--stop));
+  }
+}
+
+.food-card {
+  flex: none;
+  width: var(--card-width);
+  border: 1px solid var(--rarity);
+  border-bottom-width: 5px;
+  border-radius: 4px;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--rarity) 32%, var(--color-wine)),
+    var(--color-wine) 60%
+  );
+}
+
+.food-card[data-rarity='legendary'] {
+  box-shadow: 0 0 14px color-mix(in srgb, var(--color-gold) 65%, transparent);
+}
+
+/* ---------- Cuộn thư kết quả ---------- */
+
+.scroll-dialog {
+  /* Phủ cả màn hình để quầng sáng không bị mép dialog cắt. */
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 1rem 0.75rem;
+  overflow: hidden auto;
+  background: transparent;
+  color: var(--color-lacquer);
+}
+
+.scroll-dialog[open] {
+  display: grid;
+  grid-template-columns: min(26rem, 100%);
+  place-content: safe center center;
+}
+
+.scroll-dialog::backdrop {
+  background: color-mix(in srgb, var(--color-lacquer) 82%, transparent);
+}
+
+.scroll-rod {
+  position: relative;
+  z-index: 1;
+  height: 1.375rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    var(--color-vermilion-deep),
+    var(--color-vermilion) 35%,
+    var(--color-vermilion-deep)
+  );
+  box-shadow: inset 0.75rem 0 var(--color-gold), inset -0.75rem 0 var(--color-gold);
+}
+
+.scroll-paper {
+  display: grid;
+  grid-template-rows: 1fr;
+  margin-inline: 1.25rem;
+  overflow: clip;
+  background: var(--color-ivory);
+  box-shadow: 0 0 36px 2px color-mix(in srgb, var(--rarity) 70%, transparent);
+  animation: unroll 650ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.scroll-paper[data-rarity='legendary'] {
+  box-shadow: 0 0 40px 8px var(--color-gold), 0 0 110px 24px color-mix(in srgb, var(--color-gold) 45%, transparent);
+}
+
+@keyframes unroll {
+  from {
+    grid-template-rows: 0fr;
+  }
+}
+
+.seal {
+  animation: stamp 260ms 600ms cubic-bezier(0.3, 0, 0.6, 1) backwards;
+  transform: rotate(-7deg);
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-7deg) scale(1.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
