@@ -1,7 +1,7 @@
-/** Rương gỗ sơn mài đỏ, góc bọc đồng, ổ khoá tròn. */
-export function Chest() {
+/** Rương gỗ sơn mài đỏ, góc bọc đồng, ổ khoá tròn. `hop`: nảy tại chỗ thay vì rơi từ trên xuống. */
+export function Chest({ hop }: { hop: boolean }) {
   return (
-    <svg viewBox="0 0 280 200" aria-hidden="true" className="chest h-full max-w-full">
+    <svg viewBox="0 0 280 200" aria-hidden="true" data-hop={hop} className="chest h-full max-w-full">
       <ellipse cx="140" cy="190" rx="122" ry="8" fill="#000" opacity="0.4" />
 
       <path className="chest-light" d="M28 84h224v22H28z" fill="var(--color-gold)" />

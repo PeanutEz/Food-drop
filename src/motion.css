@@ -278,6 +278,22 @@ fieldset:enabled .meal:active .meal-disc {
   }
 }
 
+.chest[data-hop='true'] {
+  animation-name: chest-hop, chest-nudge;
+}
+
+@keyframes chest-hop {
+  25% {
+    transform: scale(1.06, 0.9);
+  }
+  55% {
+    transform: translateY(-14px) scale(0.97, 1.04);
+  }
+  80% {
+    transform: scale(1.03, 0.96);
+  }
+}
+
 @keyframes chest-nudge {
   0%,
   80%,
@@ -440,5 +456,55 @@ fieldset:enabled .meal:active .meal-disc {
   from {
     opacity: 0;
     transform: translateX(-1.5rem);
+  }
+}
+
+/* ---------- Lúc biến mất ---------- */
+
+/* Thời lượng khớp với ROLL_UP_MS trong ScrollDialog.tsx. */
+.scroll-dialog[data-closing] {
+  animation: fade-out 80ms 180ms ease-in forwards;
+}
+
+.scroll-dialog[data-closing]::backdrop {
+  animation: fade-out 260ms ease-in forwards;
+}
+
+.scroll-dialog[data-closing] .scroll-paper {
+  animation: roll-up 240ms cubic-bezier(0.5, 0, 0.8, 0.4) forwards;
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes roll-up {
+  to {
+    grid-template-rows: 0fr;
+  }
+}
+
+/* Thời lượng khớp với PICK_OUT_MS trong PickList.tsx. */
+.pick-row[data-leaving='true'] {
+  overflow: hidden;
+  animation: pick-out 300ms ease-in-out forwards;
+}
+
+.pick-row[data-leaving='true'] > * {
+  overflow: hidden;
+}
+
+@keyframes pick-out {
+  50% {
+    grid-template-rows: 1fr;
+    opacity: 0;
+    transform: translateX(2.5rem);
+  }
+  to {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateX(2.5rem);
   }
 }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { FOODS } from '../data/foods'
 import type { Food, Kind, Meal } from '../data/types'
-import { addPick, emptyMenu, getDayKey, parseMenu, removePick, type TodayMenu } from '../logic/menu'
+import { addPick, emptyMenu, getDayKey, parseMenu, removePick } from '../logic/menu'
 
 const STORAGE_KEY = 'fooddrop:menu'
 const foodById = new Map(FOODS.map((food) => [food.id, food]))
@@ -32,21 +32,21 @@ export function useTodayMenu() {
     return () => document.removeEventListener('visibilitychange', refresh)
   }, [])
 
-  function save(next: TodayMenu) {
-    setMenu(next)
+  useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(menu))
     } catch {
       // Không lưu được thì vẫn dùng trong phiên hiện tại.
     }
-  }
+  }, [menu])
 
+  // Tính từ bản mới nhất: xoá liên tiếp hai món thì lần sau không được khôi phục món trước.
   function pick(meal: Meal, food: Food) {
-    save(addPick(menu, getDayKey(new Date()), { meal, id: food.id }))
+    setMenu((current) => addPick(current, getDayKey(new Date()), { meal, id: food.id }))
   }
 
   function unpick(meal: Meal, food: Food) {
-    save(removePick(menu, getDayKey(new Date()), { meal, id: food.id }))
+    setMenu((current) => removePick(current, getDayKey(new Date()), { meal, id: food.id }))
   }
 
   const picks = menu.picks.flatMap(({ meal, id }) => {

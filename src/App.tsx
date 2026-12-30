@@ -27,6 +27,8 @@ export function App() {
   const [kind, setKind] = useState<Kind>('food')
   const [savedCountry, setSavedCountry] = useStoredState('fooddrop:country', COUNTRY_IDS, null)
   const [changingCountry, setChangingCountry] = useState(false)
+  // Hòm nảy lên khi đổi danh sách món, còn vừa vào trang hoặc quay xong thì rơi xuống.
+  const [poolChanged, setPoolChanged] = useState(false)
   const [sound, setSound] = useStoredState('fooddrop:sound', SOUND_OPTIONS, 'on')
   const { phase, spin, open, skip, close } = useSpin()
   const { picks, getPick, pick, unpick } = useTodayMenu()
@@ -69,11 +71,30 @@ export function App() {
           <div className="pavilion">
             <h1 className="plaque">Hôm nay ăn gì?</h1>
 
-            <MealPicker value={meal} disabled={spinning} getPick={getPick} onChange={setMeal} />
-            <KindPicker value={kind} disabled={spinning} onChange={setKind} />
+            <MealPicker
+              value={meal}
+              disabled={spinning}
+              getPick={getPick}
+              onChange={(next) => {
+                setMeal(next)
+                setPoolChanged(true)
+              }}
+            />
+            <KindPicker
+              value={kind}
+              disabled={spinning}
+              onChange={(next) => {
+                setKind(next)
+                setPoolChanged(true)
+              }}
+            />
 
             <div className="stage grid h-52 w-full grid-cols-1 place-items-center big:h-62">
-              {phase !== 'idle' && spin ? <SpinStrip spin={spin} spinning={spinning} /> : <Chest />}
+              {phase !== 'idle' && spin ? (
+                <SpinStrip spin={spin} spinning={spinning} />
+              ) : (
+                <Chest key={`${country}-${meal}-${kind}`} hop={poolChanged} />
+              )}
             </div>
 
             <div className="actions">
@@ -82,7 +103,10 @@ export function App() {
                 disabled={pool.length === 0}
                 onKeyDown={ignoreEnterRepeat}
                 onClick={(event) => {
-                  if (!spinning) open(pool)
+                  if (!spinning) {
+                    setPoolChanged(false)
+                    open(pool)
+                  }
                   // detail > 1 là cú bấm thứ hai của double-click, không tính là muốn bỏ qua.
                   else if (event.detail <= 1) skip()
                 }}
@@ -148,6 +172,7 @@ export function App() {
           closable={savedCountry !== null}
           onSelect={(next) => {
             setSavedCountry(next)
+            setPoolChanged(true)
             setChangingCountry(false)
           }}
           onDismiss={() => {

@@ -2,6 +2,8 @@
 
 Web app chọn món ăn, nước uống ngẫu nhiên theo kiểu mở hòm. Chạy hoàn toàn trên trình duyệt, không cần backend.
 
+Dùng thử: https://food-drop.phamlac10.workers.dev
+
 ## Chạy
 
 Cần Node.js 22.13 trở lên.

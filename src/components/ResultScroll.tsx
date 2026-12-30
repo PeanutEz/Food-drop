@@ -43,51 +43,53 @@ export function ResultScroll({ food, onRespin, onAccept, onDismiss }: Props) {
       describedBy="result-local-name result-rarity"
       onDismiss={onDismiss}
     >
-      <div
-        className="flex flex-col items-center px-5 pt-6 pb-7 text-center"
-        style={{ '--rarity': rarity.color } as CSSProperties}
-      >
-        <div className="moon-gate" data-rarity={food.rarity}>
-          <Sparks count={SPARKS[food.rarity]} />
-          <div className="moon-gate-photo text-8xl">
-            <FoodImage food={food} />
-          </div>
-          <div
-            aria-hidden="true"
-            className="seal absolute right-0 bottom-0 grid size-14 place-items-center rounded-sm bg-vermilion font-han text-3xl font-bold text-silk outline-2 -outline-offset-5 outline-silk"
-          >
-            食
-          </div>
-        </div>
-        <h2
-          id="result-name"
-          className="brush mt-5 font-title text-4xl leading-tight font-bold text-balance"
-          style={{ '--delay': '550ms' } as CSSProperties}
+      {(close) => (
+        <div
+          className="flex flex-col items-center px-5 pt-6 pb-7 text-center"
+          style={{ '--rarity': rarity.color } as CSSProperties}
         >
-          {food.name}
-        </h2>
-        {food.localName ? (
-          <p
-            id="result-local-name"
-            lang={COUNTRIES[food.country].localLang}
-            className="brush mt-1 font-han text-4xl leading-tight font-bold text-vermilion"
-            style={{ '--delay': '800ms' } as CSSProperties}
+          <div className="moon-gate" data-rarity={food.rarity}>
+            <Sparks count={SPARKS[food.rarity]} />
+            <div className="moon-gate-photo text-8xl">
+              <FoodImage food={food} />
+            </div>
+            <div
+              aria-hidden="true"
+              className="seal absolute right-0 bottom-0 grid size-14 place-items-center rounded-sm bg-vermilion font-han text-3xl font-bold text-silk outline-2 -outline-offset-5 outline-silk"
+            >
+              食
+            </div>
+          </div>
+          <h2
+            id="result-name"
+            className="brush mt-5 font-title text-4xl leading-tight font-bold text-balance"
+            style={{ '--delay': '550ms' } as CSSProperties}
           >
-            {food.localName}
+            {food.name}
+          </h2>
+          {food.localName ? (
+            <p
+              id="result-local-name"
+              lang={COUNTRIES[food.country].localLang}
+              className="brush mt-1 font-han text-4xl leading-tight font-bold text-vermilion"
+              style={{ '--delay': '800ms' } as CSSProperties}
+            >
+              {food.localName}
+            </p>
+          ) : null}
+          <p id="result-rarity" className="rarity-tag mt-4 px-4 py-1 text-sm font-semibold">
+            {rarity.label}
           </p>
-        ) : null}
-        <p id="result-rarity" className="rarity-tag mt-4 px-4 py-1 text-sm font-semibold">
-          {rarity.label}
-        </p>
-        <div className="mt-6 grid w-full grid-cols-[2fr_3fr] gap-3">
-          <button type="button" onClick={onRespin} className="button px-2!">
-            Quay lại
-          </button>
-          <button type="button" data-initial-focus onClick={onAccept} className="button button-primary px-2!">
-            Chốt món này
-          </button>
+          <div className="mt-6 grid w-full grid-cols-[2fr_3fr] gap-3">
+            <button type="button" onClick={() => close(onRespin)} className="button px-2!">
+              Quay lại
+            </button>
+            <button type="button" data-initial-focus onClick={() => close(onAccept)} className="button button-primary px-2!">
+              Chốt món này
+            </button>
+          </div>
         </div>
-      </div>
+      )}
     </ScrollDialog>
   )
 }
