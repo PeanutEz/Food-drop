@@ -1,8 +1,8 @@
 import type { Food } from '../data/types'
 import { pickFood, type Rng } from './random'
 
-export const STRIP_LENGTH = 50
-export const WINNER_INDEX = 43
+export const STRIP_LENGTH = 70
+export const WINNER_INDEX = 63
 
 /** Dựng dải thẻ quanh món đã trúng. Thẻ đệm bốc theo đúng tỉ lệ rơi thật. */
 export function buildStrip(pool: readonly Food[], winner: Food, rng: Rng): Food[] {
@@ -25,5 +25,5 @@ export function getStopRatio(rng: Rng): number {
 }
 
 export function getSpinDuration(rng: Rng): number {
-  return 5000 + rng() * 1000
+  return 8000 + rng() * 2000
 }

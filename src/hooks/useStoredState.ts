@@ -1,8 +1,12 @@
 import { useState } from 'react'
 
 /** State nhớ bằng localStorage. Giá trị lạ hoặc localStorage bị chặn thì dùng `fallback`. */
-export function useStoredState<T extends string>(key: string, allowed: readonly T[], fallback: T) {
-  const [value, setValue] = useState<T>(() => {
+export function useStoredState<T extends string, F extends T | null>(
+  key: string,
+  allowed: readonly T[],
+  fallback: F,
+) {
+  const [value, setValue] = useState<T | F>(() => {
     try {
       const stored = localStorage.getItem(key)
       return allowed.find((item) => item === stored) ?? fallback

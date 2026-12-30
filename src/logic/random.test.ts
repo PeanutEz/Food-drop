@@ -11,13 +11,14 @@ const fullPool = [
 ]
 
 describe('getPool', () => {
-  it('chỉ lấy món khớp cả nước và buổi', () => {
+  it('chỉ lấy món khớp cả nước, buổi và loại', () => {
     const foods = [
       makeFood('match', 'common', { meals: ['morning', 'noon'] }),
       makeFood('wrong-meal', 'common', { meals: ['evening'] }),
       makeFood('wrong-country', 'common', { country: 'tw' }),
+      makeFood('wrong-kind', 'common', { kind: 'drink' }),
     ]
-    expect(getPool(foods, 'vn', 'noon').map((food) => food.id)).toEqual(['match'])
+    expect(getPool(foods, 'vn', 'noon', 'food').map((food) => food.id)).toEqual(['match'])
   })
 })
 

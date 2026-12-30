@@ -1,7 +1,7 @@
 /** Rương gỗ sơn mài đỏ, góc bọc đồng, ổ khoá tròn. */
 export function Chest() {
   return (
-    <svg viewBox="0 0 280 200" aria-hidden="true" className="h-full max-w-full">
+    <svg viewBox="0 0 280 200" aria-hidden="true" className="chest h-full max-w-full">
       <ellipse cx="140" cy="190" rx="122" ry="8" fill="#000" opacity="0.4" />
 
       <path className="chest-light" d="M28 84h224v22H28z" fill="var(--color-gold)" />
@@ -34,7 +34,7 @@ export function Chest() {
       <g stroke="var(--color-gold-deep)" strokeWidth="1.5">
         <circle cx="140" cy="116" r="28" fill="var(--color-gold)" />
         <circle cx="140" cy="116" r="21" fill="none" />
-        <path d="M140 105a6 6 0 0 1 3 11l3 14h-12l3-14a6 6 0 0 1 3-11z" fill="var(--color-lacquer)" />
+        <path d="M140 105a6 6 0 0 1 3 11l3 14h-12l3-14a6 6 0 0 1 3-11z" fill="var(--color-ink)" />
       </g>
     </svg>
   )

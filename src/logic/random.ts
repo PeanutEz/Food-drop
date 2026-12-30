@@ -1,11 +1,18 @@
 import { RARITIES, RARITY_IDS } from '../data/config'
-import type { Country, Food, Meal, Rarity } from '../data/types'
+import type { Country, Food, Kind, Meal, Rarity } from '../data/types'
 
 /** Trả về số trong khoảng [0, 1), giống Math.random. */
 export type Rng = () => number
 
-export function getPool(foods: readonly Food[], country: Country, meal: Meal): Food[] {
-  return foods.filter((food) => food.country === country && food.meals.includes(meal))
+export function getPool(
+  foods: readonly Food[],
+  country: Country,
+  meal: Meal,
+  kind: Kind,
+): Food[] {
+  return foods.filter(
+    (food) => food.country === country && food.kind === kind && food.meals.includes(meal),
+  )
 }
 
 /** Xác suất từng bậc có món trong pool; bậc thiếu bị bỏ, các bậc còn lại chia lại theo tỉ trọng. */

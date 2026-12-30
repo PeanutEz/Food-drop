@@ -54,7 +54,6 @@ export function useSpin() {
     if (!winner) return
     unlockAudio()
     const instant = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (instant) playReveal(winner.rarity)
     dispatch({
       type: 'start',
       instant,
@@ -66,6 +65,7 @@ export function useSpin() {
         durationMs: getSpinDuration(Math.random),
       },
     })
+    if (instant) playReveal(winner.rarity)
   }
 
   function skip() {

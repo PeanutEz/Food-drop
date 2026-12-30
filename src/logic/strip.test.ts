@@ -33,8 +33,8 @@ describe('getStopRatio', () => {
 })
 
 describe('getSpinDuration', () => {
-  it('nằm trong 5-6 giây', () => {
-    expect(getSpinDuration(() => 0)).toBe(5000)
-    expect(getSpinDuration(() => 1)).toBe(6000)
+  it('nằm trong 8-10 giây', () => {
+    expect(getSpinDuration(() => 0)).toBe(8000)
+    expect(getSpinDuration(() => 1)).toBe(10000)
   })
 })

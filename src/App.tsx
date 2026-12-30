@@ -1,17 +1,22 @@
 import { useEffect, useMemo, useState } from 'react'
 import { setAudioMuted } from './audio/tick'
 import { Chest } from './components/Chest'
+import { CountryDialog } from './components/CountryDialog'
 import { Decor } from './components/Decor'
+import { KindPicker } from './components/KindPicker'
 import { ignoreEnterRepeat } from './components/ignoreEnterRepeat'
+import { MealPicker } from './components/MealPicker'
 import { MuteButton } from './components/MuteButton'
-import { OptionPicker } from './components/OptionPicker'
+import { PickList } from './components/PickList'
 import { ResultScroll } from './components/ResultScroll'
+import { Roof } from './components/Roof'
 import { SpinStrip } from './components/SpinStrip'
-import { COUNTRIES, COUNTRY_IDS, MEAL_IDS, MEALS } from './data/config'
+import { COUNTRIES, COUNTRY_IDS, KINDS, MEALS } from './data/config'
 import { FOODS } from './data/foods'
-import type { Food } from './data/types'
+import type { Kind } from './data/types'
 import { useSpin } from './hooks/useSpin'
 import { useStoredState } from './hooks/useStoredState'
+import { useTodayMenu } from './hooks/useTodayMenu'
 import { getMealByTime } from './logic/meal'
 import { getPool } from './logic/random'
 
@@ -19,82 +24,110 @@ const SOUND_OPTIONS = ['on', 'off'] as const
 
 export function App() {
   const [meal, setMeal] = useState(() => getMealByTime(new Date()))
-  const [country, setCountry] = useStoredState('fooddrop:country', COUNTRY_IDS, COUNTRY_IDS[0])
+  const [kind, setKind] = useState<Kind>('food')
+  const [savedCountry, setSavedCountry] = useStoredState('fooddrop:country', COUNTRY_IDS, null)
+  const [changingCountry, setChangingCountry] = useState(false)
   const [sound, setSound] = useStoredState('fooddrop:sound', SOUND_OPTIONS, 'on')
-  const [accepted, setAccepted] = useState<Food | null>(null)
   const { phase, spin, open, skip, close } = useSpin()
+  const { picks, getPick, pick, unpick } = useTodayMenu()
 
-  const pool = useMemo(() => getPool(FOODS, country, meal), [country, meal])
+  const country = savedCountry ?? COUNTRY_IDS[0]
+  const pool = useMemo(() => getPool(FOODS, country, meal, kind), [country, meal, kind])
   const spinning = phase === 'spinning'
   const muted = sound === 'off'
+  const picked = getPick(meal, kind)
 
   useEffect(() => setAudioMuted(muted), [muted])
+
+  // Tải trước ảnh của buổi đang chọn để dải thẻ không bị trống lúc quay.
+  useEffect(() => {
+    if (!savedCountry) return
+    for (const food of pool) if (food.image) new Image().src = food.image
+  }, [pool, savedCountry])
 
   return (
     <>
       <Decor />
-      <main className="mx-auto flex min-h-dvh max-w-4xl flex-col items-center justify-center gap-6 px-4 pt-10 pb-8 sm:gap-8">
-        <h1 className="px-10 text-center font-title text-3xl font-black text-balance sm:text-5xl">
-          Hôm nay ăn gì?
-        </h1>
-
-        <div className="flex w-full max-w-md flex-col gap-5">
-          <OptionPicker
-            legend="Chọn buổi"
-            name="meal"
-            options={MEAL_IDS}
-            labels={MEALS}
-            value={meal}
-            disabled={spinning}
-            onChange={setMeal}
-          />
-          <OptionPicker
-            legend="Chọn nước"
-            name="country"
-            options={COUNTRY_IDS}
-            labels={COUNTRIES}
-            value={country}
-            disabled={spinning}
-            onChange={setCountry}
-          />
-        </div>
-
-        <div className="stage grid h-52 w-full grid-cols-1 place-items-center md:h-56">
-          {phase !== 'idle' && spin ? <SpinStrip spin={spin} spinning={spinning} /> : <Chest />}
-        </div>
-
-        <div className="actions grid w-full max-w-md grid-cols-[1fr_auto_1fr] items-center gap-4">
+      <div className="mx-auto flex min-h-dvh max-w-3xl flex-col big:max-w-6xl px-3 pt-3 pb-4 sm:px-8">
+        <header className="relative z-1 flex items-center justify-between">
           <button
             type="button"
-            disabled={pool.length === 0}
-            onKeyDown={ignoreEnterRepeat}
-            onClick={(event) => {
-              if (!spinning) open(pool)
-              // detail > 1 là cú bấm thứ hai của double-click, không tính là muốn bỏ qua.
-              else if (event.detail <= 1) skip()
-            }}
-            className="button button-primary col-start-2 min-w-44 font-title text-xl"
+            disabled={spinning}
+            onClick={() => setChangingCountry(true)}
+            className="country-chip"
           >
-            {spinning ? 'Bỏ qua' : 'Mở hòm'}
+            <span className="font-semibold">{COUNTRIES[country].label}</span>
+            <span className="underline underline-offset-4">Đổi nước</span>
           </button>
           <MuteButton muted={muted} onToggle={() => setSound(muted ? 'on' : 'off')} />
-        </div>
+        </header>
 
-        <p role="status" className="min-h-7 text-center text-lg">
-          {pool.length === 0 ? (
-            'Buổi này chưa có món. Chọn buổi hoặc nước khác.'
-          ) : accepted ? (
-            <>
-              Đã chốt: <strong>{accepted.name}</strong>
-              {accepted.localName ? (
-                <span lang={COUNTRIES[accepted.country].localLang} className="ml-2 inline-block font-han text-gold">
-                  {accepted.localName}
-                </span>
-              ) : null}
-            </>
-          ) : null}
-        </p>
-      </main>
+        <main className="my-auto pt-3">
+          <div className="-mx-2 sm:-mx-8 big:-mt-15">
+            <Roof />
+          </div>
+          <div className="pavilion">
+            <h1 className="plaque">Hôm nay ăn gì?</h1>
+
+            <MealPicker value={meal} disabled={spinning} getPick={getPick} onChange={setMeal} />
+            <KindPicker value={kind} disabled={spinning} onChange={setKind} />
+
+            <div className="stage grid h-52 w-full grid-cols-1 place-items-center big:h-62">
+              {phase !== 'idle' && spin ? <SpinStrip spin={spin} spinning={spinning} /> : <Chest />}
+            </div>
+
+            <div className="actions">
+              <button
+                type="button"
+                disabled={pool.length === 0}
+                onKeyDown={ignoreEnterRepeat}
+                onClick={(event) => {
+                  if (!spinning) open(pool)
+                  // detail > 1 là cú bấm thứ hai của double-click, không tính là muốn bỏ qua.
+                  else if (event.detail <= 1) skip()
+                }}
+                data-idle={phase === 'idle' && pool.length > 0}
+                className="button button-primary min-w-56 font-title text-3xl big:min-w-72 big:text-4xl"
+              >
+                {spinning ? 'Bỏ qua' : 'Mở hòm'}
+              </button>
+            </div>
+
+            <p role="status" className="min-h-12 text-center big:min-h-14 big:text-xl">
+              <span key={`${meal}-${kind}-${picked?.id}`} className="fade-in block">
+                {pool.length === 0 ? (
+                  'Buổi này chưa có món. Chọn buổi hoặc nước khác.'
+                ) : picked ? (
+                  <>
+                    {KINDS[kind].label} buổi {MEALS[meal].label.toLowerCase()}: <strong>{picked.name}</strong>
+                    {picked.localName ? (
+                      <span
+                        lang={COUNTRIES[picked.country].localLang}
+                        className="ml-2 inline-block font-han text-lg font-bold text-vermilion"
+                      >
+                        {picked.localName}
+                      </span>
+                    ) : null}
+                    <br />
+                    Mở hòm lần nữa nếu muốn đổi món.
+                  </>
+                ) : (
+                  `Chưa chốt ${KINDS[kind].label.toLowerCase()} cho buổi ${MEALS[meal].label.toLowerCase()}.`
+                )}
+              </span>
+            </p>
+
+            <PickList picks={picks} disabled={spinning} onDelete={unpick} />
+          </div>
+          <div className="pavilion-base" />
+        </main>
+
+        <footer className="mt-3 text-center">
+          <a href="./nguon-anh.html" className="credit-link">
+            Nguồn ảnh món ăn
+          </a>
+        </footer>
+      </div>
 
       {phase === 'revealed' && spin ? (
         <ResultScroll
@@ -102,10 +135,25 @@ export function App() {
           food={spin.winner}
           onRespin={() => open(pool)}
           onAccept={() => {
-            setAccepted(spin.winner)
+            pick(meal, spin.winner)
             close()
           }}
           onDismiss={close}
+        />
+      ) : null}
+
+      {!savedCountry || changingCountry ? (
+        <CountryDialog
+          current={country}
+          closable={savedCountry !== null}
+          onSelect={(next) => {
+            setSavedCountry(next)
+            setChangingCountry(false)
+          }}
+          onDismiss={() => {
+            setSavedCountry(country)
+            setChangingCountry(false)
+          }}
         />
       ) : null}
     </>

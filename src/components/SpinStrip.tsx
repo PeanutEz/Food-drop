@@ -39,7 +39,7 @@ export const SpinStrip = memo(function SpinStrip({ spin, spinning }: Props) {
   }, [spinning, spin.id])
 
   return (
-    <div className="relative w-full" aria-hidden="true">
+    <div className="strip-frame relative w-full" aria-hidden="true">
       <div className="strip-window">
         <div
           key={spin.id}
@@ -55,7 +55,7 @@ export const SpinStrip = memo(function SpinStrip({ spin, spinning }: Props) {
           }
         >
           {spin.strip.map((food, index) => (
-            <FoodCard key={index} food={food} />
+            <FoodCard key={index} food={food} winner={index === WINNER_INDEX} />
           ))}
         </div>
       </div>
@@ -65,9 +65,9 @@ export const SpinStrip = memo(function SpinStrip({ spin, spinning }: Props) {
         preserveAspectRatio="none"
         className="absolute inset-y-0 left-1/2 h-full w-5 -translate-x-1/2"
       >
-        <path d="M10 0v200" stroke="var(--color-lacquer)" strokeWidth="5" />
-        <path d="M10 0v200" stroke="var(--color-gold)" strokeWidth="2.5" />
-        <path d="M1 0h18l-9 13zM1 200h18l-9-13z" fill="var(--color-gold)" />
+        <path d="M10 0v200" stroke="var(--color-ink)" strokeWidth="6" />
+        <path d="M10 0v200" stroke="var(--color-gold)" strokeWidth="3" />
+        <path d="M1 0h18l-9 13zM1 200h18l-9-13z" fill="var(--color-gold)" stroke="var(--color-ink)" />
       </svg>
     </div>
   )

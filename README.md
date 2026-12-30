@@ -1,10 +1,10 @@
 # Hôm nay ăn gì?
 
-Web app chọn món ăn ngẫu nhiên theo kiểu mở hòm. Chạy hoàn toàn trên trình duyệt, không cần backend.
+Web app chọn món ăn, nước uống ngẫu nhiên theo kiểu mở hòm. Chạy hoàn toàn trên trình duyệt, không cần backend.
 
 ## Chạy
 
-Cần Node.js 22.12 trở lên.
+Cần Node.js 22.13 trở lên.
 
 ```sh
 npm install
@@ -29,16 +29,17 @@ Nếu gặp lỗi `Cannot find native binding`, chạy lại `npm install`.
 Thêm một dòng vào `src/data/foods.ts`:
 
 ```ts
-{ id: 'vn-bun-moc', name: 'Bún mọc', country: 'vn', meals: ['morning'], rarity: 'common', emoji: '🍜' },
+{ id: 'vn-bun-moc', name: 'Bún mọc', country: 'vn', kind: 'food', meals: ['morning'], rarity: 'common', emoji: '🍜' },
 ```
 
+- `kind` là `'food'` (món ăn) hoặc `'drink'` (nước uống).
 - `id` không được trùng. `localName` bắt buộc với nước có `localLang`.
-- `image` là tuỳ chọn. Đặt ảnh trong `public/` và ghi đường dẫn tương đối, ví dụ `./foods/bun-moc.webp`. Không có ảnh thì hiện emoji.
+- `image` là tuỳ chọn; không có thì hiện emoji. Đặt ảnh WebP 480×360 ở `public/foods/<id>.webp`, khai báo `image: './foods/<id>.webp'`, rồi thêm nguồn vào `public/nguon-anh.html`. Chỉ dùng ảnh có giấy phép cho phép.
 
 ## Thêm nước
 
 1. Thêm mã nước vào kiểu `Country` trong `src/data/types.ts`.
-2. Khai báo nước đó trong `COUNTRIES` ở `src/data/config.ts`.
-3. Thêm món vào `src/data/foods.ts`. `npm run test` yêu cầu mỗi buổi có ít nhất 15 món và đủ 4 bậc độ hiếm.
+2. Khai báo nước đó (kèm món làm ảnh đại diện) trong `COUNTRIES` ở `src/data/config.ts`.
+3. Thêm món vào `src/data/foods.ts`. `npm run test` yêu cầu mỗi buổi có ít nhất 15 món ăn, 8 nước uống và đủ 4 bậc độ hiếm.
 
 Tỉ lệ độ hiếm nằm trong `RARITIES` ở `src/data/config.ts`.

@@ -1,6 +1,6 @@
 # FoodDrop: "Hôm nay ăn gì?"
 
-Web app một màn hình, chọn món ăn ngẫu nhiên kiểu mở hòm.
+Web app một màn hình, chọn món ăn, nước uống ngẫu nhiên kiểu mở hòm.
 Stack: React + Vite + TypeScript + Tailwind CSS, test bằng Vitest.
 
 ## Ràng buộc
@@ -13,11 +13,12 @@ Stack: React + Vite + TypeScript + Tailwind CSS, test bằng Vitest.
 
 ## Cấu trúc
 
-- `src/data/`: `foods.ts`, kiểu `Country`, nhãn và danh sách nước/buổi/độ hiếm.
+- `src/data/`: `foods.ts`, kiểu `Country`, nhãn và danh sách nước/buổi/loại/độ hiếm.
 - `src/logic/`: hàm thuần, không import React hay DOM; nhận `rng: () => number` làm tham số để test được. Test đặt cạnh file: `*.test.ts`.
 - `src/components/`: chỉ hiển thị, không chứa logic random.
 - Component không hardcode tên nước hay món: thêm nước/món chỉ sửa `src/data/`.
 - Màu lấy từ design token, không viết mã hex trong component.
+- Ảnh món chỉ dùng ảnh có giấy phép tự do, đặt ở `public/foods/<id>.webp` và ghi nguồn trong `public/nguon-anh.html`.
 
 ## Đọc khi cần
 
