@@ -139,7 +139,7 @@ const VIETNAM_DRINKS: Food[] = [
   { id: 'vn-tra-sua-full-topping', name: 'Trà sữa full topping', country: 'vn', kind: 'drink', meals: ['noon', 'afternoon', 'evening'], rarity: 'legendary', emoji: '🧋' },
   { id: 'vn-cookie-da-xay', name: 'Cookie đá xay kem tươi', country: 'vn', kind: 'drink', meals: ['morning', 'noon', 'afternoon', 'evening'], rarity: 'legendary', emoji: '🍪', image: './foods/vn-cookie-da-xay.webp' },
   { id: 'vn-tra-sua-truyen-thong', name: 'Trà sữa truyền thống', country: 'vn', kind: 'drink', meals: ['noon', 'afternoon', 'evening'], rarity: 'common', emoji: '🧋', image: './foods/vn-tra-sua-truyen-thong.webp' },
-  { id: 'vn-tra-sua-thai-xanh', name: 'Trà sữa Thái xanh', country: 'vn', kind: 'drink', meals: ['noon', 'afternoon', 'evening'], rarity: 'common', emoji: '🧋' },
+  { id: 'vn-tra-sua-thai-xanh', name: 'Trà sữa Thái xanh', country: 'vn', kind: 'drink', meals: ['noon', 'afternoon', 'evening'], rarity: 'common', emoji: '🧋', image: './foods/vn-tra-sua-thai-xanh.webp' },
   { id: 'vn-tra-sua-o-long', name: 'Trà sữa ô long', country: 'vn', kind: 'drink', meals: ['noon', 'afternoon', 'evening'], rarity: 'good', emoji: '🧋' },
   { id: 'vn-tra-sua-khoai-mon', name: 'Trà sữa khoai môn', country: 'vn', kind: 'drink', meals: ['noon', 'afternoon', 'evening'], rarity: 'good', emoji: '🧋', image: './foods/vn-tra-sua-khoai-mon.webp' },
   { id: 'vn-tra-sua-matcha', name: 'Trà sữa matcha', country: 'vn', kind: 'drink', meals: ['noon', 'afternoon', 'evening'], rarity: 'good', emoji: '🧋', image: './foods/vn-tra-sua-matcha.webp' },
