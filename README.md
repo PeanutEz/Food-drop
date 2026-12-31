@@ -31,11 +31,11 @@ Nếu gặp lỗi `Cannot find native binding`, chạy lại `npm install`.
 Thêm một dòng vào `src/data/foods.ts`:
 
 ```ts
-{ id: 'vn-bun-moc', name: 'Bún mọc', country: 'vn', kind: 'food', meals: ['morning'], rarity: 'common', emoji: '🍜' },
+{ id: 'vn-bun-moc', name: 'Bún mọc', zhName: '豬肉丸米線', pinyin: 'zhū ròu wán mǐ xiàn', country: 'vn', kind: 'food', meals: ['morning'], rarity: 'common', emoji: '🍜' },
 ```
 
 - `kind` là `'food'` (món ăn) hoặc `'drink'` (nước uống).
-- `id` không được trùng. `localName` bắt buộc với nước có `localLang`.
+- `id` không được trùng. `zhName` là tên chữ Hán phồn thể, `pinyin` là phiên âm có dấu thanh, mỗi chữ một âm tiết cách nhau bằng dấu cách.
 - `image` là tuỳ chọn; không có thì hiện emoji. Đặt ảnh WebP 480×360 ở `public/foods/<id>.webp`, khai báo `image: './foods/<id>.webp'`, rồi thêm nguồn vào `public/nguon-anh.html`. Chỉ dùng ảnh có giấy phép cho phép.
 
 ## Thêm nước

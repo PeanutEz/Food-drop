@@ -24,7 +24,7 @@ UI tiếng Việt, mobile-first, tươi sáng như sảnh chính của game cổ
 ## Typography
 
 - Tiêu đề, nút chính, tên món trong popup: "Charm"
-- Chữ Hán: "LXGW WenKai TC"
+- Chữ Hán và pinyin: "LXGW WenKai TC" ("Be Vietnam Pro" thiếu `ǎ ǐ ǒ ǔ ǚ`)
 - Nội dung: "Be Vietnam Pro"
 
 ## Thành phần (tự vẽ bằng CSS/SVG)

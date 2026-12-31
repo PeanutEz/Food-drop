@@ -4,8 +4,6 @@ interface CountryConfig {
   label: string
   /** Món dùng làm ảnh đại diện trong popup chọn nước. */
   coverFoodId: string
-  /** Mã ngôn ngữ của `localName`, dùng cho font và trình đọc màn hình. */
-  localLang?: string
 }
 
 interface MealConfig {
@@ -21,10 +19,14 @@ interface RarityConfig {
   color: string
 }
 
+/** Mã ngôn ngữ của `zhName` và `pinyin`, để trình đọc màn hình đọc đúng. */
+export const ZH_LANG = 'zh-Hant'
+export const PINYIN_LANG = 'zh-Latn-pinyin'
+
 // Thứ tự khai báo cũng là thứ tự hiển thị.
 export const COUNTRIES: Record<Country, CountryConfig> = {
   vn: { label: 'Việt Nam', coverFoodId: 'vn-pho-bo' },
-  tw: { label: 'Đài Loan', coverFoodId: 'tw-niu-rou-mian', localLang: 'zh-Hant' },
+  tw: { label: 'Đài Loan', coverFoodId: 'tw-niu-rou-mian' },
 }
 
 export const KINDS: Record<Kind, { label: string }> = {

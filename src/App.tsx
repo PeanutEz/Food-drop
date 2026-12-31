@@ -11,7 +11,7 @@ import { PickList } from './components/PickList'
 import { ResultScroll } from './components/ResultScroll'
 import { Roof } from './components/Roof'
 import { SpinStrip } from './components/SpinStrip'
-import { COUNTRIES, COUNTRY_IDS, KINDS, MEALS } from './data/config'
+import { COUNTRIES, COUNTRY_IDS, KINDS, MEALS, PINYIN_LANG, ZH_LANG } from './data/config'
 import { FOODS } from './data/foods'
 import type { Kind } from './data/types'
 import { useSpin } from './hooks/useSpin'
@@ -89,7 +89,7 @@ export function App() {
               }}
             />
 
-            <div className="stage grid h-52 w-full grid-cols-1 place-items-center big:h-62">
+            <div className="stage grid h-60 w-full grid-cols-1 place-items-center big:h-74">
               {phase !== 'idle' && spin ? (
                 <SpinStrip spin={spin} spinning={spinning} />
               ) : (
@@ -124,14 +124,12 @@ export function App() {
                 ) : picked ? (
                   <>
                     {KINDS[kind].label} buổi {MEALS[meal].label.toLowerCase()}: <strong>{picked.name}</strong>
-                    {picked.localName ? (
-                      <span
-                        lang={COUNTRIES[picked.country].localLang}
-                        className="ml-2 inline-block font-han text-lg font-bold text-vermilion"
-                      >
-                        {picked.localName}
-                      </span>
-                    ) : null}
+                    <span lang={ZH_LANG} className="ml-2 inline-block font-han text-lg font-bold text-vermilion">
+                      {picked.zhName}
+                    </span>{' '}
+                    <span lang={PINYIN_LANG} className="inline-block font-han">
+                      ({picked.pinyin})
+                    </span>
                     <br />
                     Mở hòm lần nữa nếu muốn đổi món.
                   </>

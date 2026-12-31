@@ -13,5 +13,5 @@ export function seededRng(seed: number): Rng {
 }
 
 export function makeFood(id: string, rarity: Rarity, extra: Partial<Food> = {}): Food {
-  return { id, name: id, country: 'vn', kind: 'food', meals: ['noon'], rarity, emoji: '🍜', ...extra }
+  return { id, name: id, zhName: '菜', pinyin: 'cài', country: 'vn', kind: 'food', meals: ['noon'], rarity, emoji: '🍜', ...extra }
 }

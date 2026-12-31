@@ -1,5 +1,5 @@
 import { useRef, useState, type CSSProperties } from 'react'
-import { COUNTRIES, KIND_IDS, KINDS, MEALS, RARITIES } from '../data/config'
+import { KIND_IDS, KINDS, MEALS, PINYIN_LANG, RARITIES, ZH_LANG } from '../data/config'
 import type { Food, Meal } from '../data/types'
 import { afterExit } from './afterExit'
 import { FoodImage } from './FoodImage'
@@ -61,13 +61,14 @@ export function PickList({ picks, disabled, onDelete }: Props) {
                             <FoodImage food={food} />
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="block leading-snug font-semibold">
-                              {food.name}
-                              {food.localName ? (
-                                <span lang={COUNTRIES[food.country].localLang} className="ml-1.5 inline-block font-han">
-                                  {food.localName}
-                                </span>
-                              ) : null}
+                            <span className="block leading-snug font-semibold">{food.name}</span>
+                            <span className="block font-han leading-snug">
+                              <span lang={ZH_LANG} className="mr-1.5 inline-block font-semibold">
+                                {food.zhName}
+                              </span>
+                              <span lang={PINYIN_LANG} className="inline-block text-sm big:text-base">
+                                {food.pinyin}
+                              </span>
                             </span>
                             <span className="block text-sm big:text-base">
                               Buổi {MEALS[meal].label.toLowerCase()}, {RARITIES[food.rarity].label}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { getPool } from '../logic/random'
-import { COUNTRIES, COUNTRY_IDS, KIND_IDS, MEAL_IDS, RARITY_IDS } from './config'
+import { COUNTRY_IDS, KIND_IDS, MEAL_IDS, RARITY_IDS } from './config'
 import { FOODS } from './foods'
 
 const MIN_ITEMS = { food: 15, drink: 8 }
@@ -23,16 +23,25 @@ describe('FOODS', () => {
     expect(new Set(FOODS.map((food) => `${food.country}/${food.name}`)).size).toBe(FOODS.length)
   })
 
-  it('nước có ngôn ngữ riêng thì món nào cũng có localName', () => {
-    const missing = FOODS.filter((food) => COUNTRIES[food.country].localLang && !food.localName)
-    expect(missing).toEqual([])
+  it('món nào cũng có zhName toàn chữ Hán', () => {
+    const wrong = FOODS.filter((food) => !/^\p{Script=Han}+$/u.test(food.zhName))
+    expect(wrong).toEqual([])
   })
 
-  it('món Đài Loan có localName toàn chữ Hán', () => {
-    const wrong = FOODS.filter(
-      (food) => food.country === 'tw' && !/^\p{Script=Han}+$/u.test(food.localName ?? ''),
-    )
+  it('pinyin có đúng một âm tiết cho mỗi chữ Hán', () => {
+    const wrong = FOODS.filter((food) => {
+      const syllables = food.pinyin.split(' ')
+      return (
+        syllables.length !== [...food.zhName].length ||
+        syllables.some((syllable) => !/^[a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+$/.test(syllable))
+      )
+    })
     expect(wrong).toEqual([])
+  })
+
+  it('cùng tên tiếng Trung thì cùng phiên âm', () => {
+    const readings = new Map(FOODS.map((food) => [food.zhName, food.pinyin]))
+    expect(FOODS.filter((food) => readings.get(food.zhName) !== food.pinyin)).toEqual([])
   })
 })
 

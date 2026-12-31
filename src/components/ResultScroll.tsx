@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { COUNTRIES, RARITIES } from '../data/config'
+import { PINYIN_LANG, RARITIES, ZH_LANG } from '../data/config'
 import type { Food, Rarity } from '../data/types'
 import { FoodImage } from './FoodImage'
 import { ScrollDialog } from './ScrollDialog'
@@ -40,7 +40,7 @@ export function ResultScroll({ food, onRespin, onAccept, onDismiss }: Props) {
   return (
     <ScrollDialog
       labelledBy="result-name"
-      describedBy="result-local-name result-rarity"
+      describedBy="result-zh-name result-rarity"
       onDismiss={onDismiss}
     >
       {(close) => (
@@ -67,16 +67,21 @@ export function ResultScroll({ food, onRespin, onAccept, onDismiss }: Props) {
           >
             {food.name}
           </h2>
-          {food.localName ? (
-            <p
-              id="result-local-name"
-              lang={COUNTRIES[food.country].localLang}
-              className="brush mt-1 font-han text-4xl leading-tight font-bold text-vermilion"
-              style={{ '--delay': '800ms' } as CSSProperties}
-            >
-              {food.localName}
-            </p>
-          ) : null}
+          <p
+            id="result-zh-name"
+            lang={ZH_LANG}
+            className="brush mt-1 font-han text-4xl leading-tight font-bold text-balance text-vermilion"
+            style={{ '--delay': '800ms' } as CSSProperties}
+          >
+            {food.zhName}
+          </p>
+          <p
+            lang={PINYIN_LANG}
+            className="brush mt-1 font-han text-xl leading-snug text-balance"
+            style={{ '--delay': '950ms' } as CSSProperties}
+          >
+            {food.pinyin}
+          </p>
           <p id="result-rarity" className="rarity-tag mt-4 px-4 py-1 text-sm font-semibold">
             {rarity.label}
           </p>

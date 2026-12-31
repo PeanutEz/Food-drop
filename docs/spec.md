@@ -39,9 +39,9 @@ Buổi/nước nào thiếu bậc thì chia lại tỉ lệ cho các bậc còn 
 
 ## Dữ liệu
 
-- File `foods.ts`, kiểu: `{ id, name, localName?, country, kind, meals[], rarity, emoji, image? }`.
+- File `foods.ts`, kiểu: `{ id, name, zhName, pinyin, country, kind, meals[], rarity, emoji, image? }`.
 - Mỗi tổ hợp buổi + nước có tối thiểu 15 món ăn và 8 nước uống, đủ 4 bậc (một món dùng được cho nhiều buổi).
-- Món Đài Loan có tên tiếng Việt kèm `localName` chữ Hán phồn thể để gọi món.
+- Món nào cũng có tên tiếng Việt, `zhName` chữ Hán phồn thể và `pinyin` có dấu thanh, mỗi chữ Hán một âm tiết. Âm đọc theo tiếng Hoa ở Đài Loan.
 - Món phải đúng thói quen ăn thực tế của từng nước theo từng buổi.
 - Thêm nước hoặc món mới chỉ cần sửa file dữ liệu và kiểu `Country`.
 
@@ -64,5 +64,5 @@ Buổi/nước nào thiếu bậc thì chia lại tỉ lệ cho các bậc còn 
 ## Nghiệm thu
 
 - Unit test cho logic random: lọc món, chia lại tỉ lệ, không lặp món, món trúng đúng vị trí trong dải.
-- Test dữ liệu: đủ số món tối thiểu mỗi tổ hợp, ảnh khai báo đều có file, `id` không trùng, món Đài Loan nào cũng có `localName`.
+- Test dữ liệu: đủ số món tối thiểu mỗi tổ hợp, ảnh khai báo đều có file, `id` không trùng, món nào cũng có `zhName` toàn chữ Hán và `pinyin` khớp số chữ.
 - Build ra static site, chạy được khi host ở thư mục con.
