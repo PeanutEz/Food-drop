@@ -11,7 +11,8 @@ import { PickList } from './components/PickList'
 import { ResultScroll } from './components/ResultScroll'
 import { Roof } from './components/Roof'
 import { SpinStrip } from './components/SpinStrip'
-import { COUNTRIES, COUNTRY_IDS, KINDS, MEALS, PINYIN_LANG, ZH_LANG } from './data/config'
+import { COUNTRIES, COUNTRY_IDS, EN_LANG, KINDS, MEALS, PINYIN_LANG, ZH_LANG } from './data/config'
+import { useFitHeight } from './hooks/useFitHeight'
 import { FOODS } from './data/foods'
 import type { Kind } from './data/types'
 import { useSpin } from './hooks/useSpin'
@@ -42,6 +43,8 @@ export function App() {
   useEffect(() => setAudioMuted(muted), [muted])
 
   // Tải trước ảnh của buổi đang chọn để dải thẻ không bị trống lúc quay.
+  const pageRef = useFitHeight<HTMLDivElement>()
+
   useEffect(() => {
     if (!savedCountry) return
     for (const food of pool) if (food.image) new Image().src = food.image
@@ -50,8 +53,8 @@ export function App() {
   return (
     <>
       <Decor />
-      <div className="mx-auto flex min-h-dvh max-w-3xl flex-col big:max-w-6xl px-3 pt-3 pb-4 sm:px-8">
-        <header className="relative z-1 flex items-center justify-between">
+      <div ref={pageRef} className="mx-auto flex w-full min-h-dvh max-w-3xl flex-col big:max-w-6xl px-3 pt-3 pb-4 sm:px-8 wide:max-w-5xl">
+        <header className="page-header relative z-20 flex items-center justify-between">
           <button
             type="button"
             disabled={spinning}
@@ -65,36 +68,39 @@ export function App() {
         </header>
 
         <main className="my-auto pt-3">
-          <div className="-mx-2 sm:-mx-8 big:-mt-15">
+          <div className="pointer-events-none relative z-10 -mx-2 sm:-mx-8 big:-mt-15 wide:mt-0">
             <Roof />
           </div>
           <div className="pavilion">
             <h1 className="plaque">Hôm nay ăn gì?</h1>
 
-            <MealPicker
-              value={meal}
-              disabled={spinning}
-              getPick={getPick}
-              onChange={(next) => {
-                setMeal(next)
-                setPoolChanged(true)
-              }}
-            />
-            <KindPicker
-              value={kind}
-              disabled={spinning}
-              onChange={(next) => {
-                setKind(next)
-                setPoolChanged(true)
-              }}
-            />
+            <div className="controls">
+              <MealPicker
+                value={meal}
+                disabled={spinning}
+                getPick={getPick}
+                onChange={(next) => {
+                  setMeal(next)
+                  setPoolChanged(true)
+                }}
+              />
+              <KindPicker
+                value={kind}
+                disabled={spinning}
+                onChange={(next) => {
+                  setKind(next)
+                  setPoolChanged(true)
+                }}
+              />
+            </div>
 
-            <div className="stage grid h-60 w-full grid-cols-1 place-items-center big:h-74">
-              {phase !== 'idle' && spin ? (
-                <SpinStrip spin={spin} spinning={spinning} />
-              ) : (
-                <Chest key={`${country}-${meal}-${kind}`} hop={poolChanged} />
-              )}
+            <div className="play">
+              <div className="stage grid h-70 w-full grid-cols-1 place-items-center big:h-84">
+                {phase !== 'idle' && spin ? (
+                  <SpinStrip spin={spin} spinning={spinning} />
+                ) : (
+                  <Chest key={`${country}-${meal}-${kind}`} hop={poolChanged} />
+                )}
             </div>
 
             <div className="actions">
@@ -124,6 +130,9 @@ export function App() {
                 ) : picked ? (
                   <>
                     {KINDS[kind].label} buổi {MEALS[meal].label.toLowerCase()}: <strong>{picked.name}</strong>
+                    <span lang={EN_LANG} className="ml-2 inline-block">
+                      {picked.enName}
+                    </span>
                     <span lang={ZH_LANG} className="ml-2 inline-block font-han text-lg font-bold text-vermilion">
                       {picked.zhName}
                     </span>{' '}
@@ -139,7 +148,11 @@ export function App() {
               </span>
             </p>
 
-            <PickList picks={picks} disabled={spinning} onDelete={unpick} />
+            </div>
+
+            <div className="picks-slot">
+              <PickList picks={picks} disabled={spinning} onDelete={unpick} />
+            </div>
           </div>
           <div className="pavilion-base" />
         </main>

@@ -43,7 +43,7 @@ export function useSpin() {
   useEffect(() => {
     if (phase !== 'spinning' || !spin) return
     const timer = setTimeout(() => {
-      playReveal(spin.winner.rarity)
+      playReveal(spin.winner)
       dispatch({ type: 'reveal' })
     }, spin.durationMs + LANDING_PAUSE_MS)
     return () => clearTimeout(timer)
@@ -65,12 +65,12 @@ export function useSpin() {
         durationMs: getSpinDuration(Math.random),
       },
     })
-    if (instant) playReveal(winner.rarity)
+    if (instant) playReveal(winner)
   }
 
   function skip() {
     if (phase !== 'spinning' || !spin) return
-    playReveal(spin.winner.rarity)
+    playReveal(spin.winner)
     dispatch({ type: 'reveal' })
   }
 

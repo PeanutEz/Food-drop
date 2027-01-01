@@ -40,12 +40,15 @@ UI tiếng Việt, mobile-first, tươi sáng như sảnh chính của game cổ
 - Cảnh nền luôn động nhẹ: mây hai lớp, cánh đào rơi, hạc bay, chuông gió dưới đầu đao.
 - Vào trang: mái hạ xuống, biển ngạch đung đưa rồi đứng yên, hòm rơi xuống nảy nhẹ.
 - Điểm nhấn là mở hòm: hòm chờ thì rung và hé sáng; thẻ trúng nảy lên khi dải dừng; popup có cánh hoa và vàng bắn ra (càng hiếm càng nhiều), tên món hiện từ trái sang như đang viết.
+- Chất liệu: sơn mài bóng, đồng thau, men ngói, lụa có thớ; mọi khối có bóng đổ. Đèn lồng đỏ đung đưa dưới mái, bụi vàng bay quanh rương, ánh vàng bùng ra khi mở hòm.
 - Phản hồi khi bấm: nút nhấc lên và lún xuống, nền chọn loại trượt ngang, món vừa chốt rơi vào ô buổi; đổi buổi, loại hay nước thì hòm nảy một cái.
 - Lúc biến mất: popup cuộn lại, món bị xoá trượt ra rồi danh sách khép lại.
 - Trạng thái gốc của phần tử là trạng thái cuối, để khi tắt animation vẫn hiện đủ. Chỉ chuyển động `transform`, `opacity`, `clip-path`; không che chữ, không chặn nút.
 - Màn hình từ 64rem × 58rem trở lên dùng cỡ lớn (variant `big`).
 
 ## Nguyên tắc
+
+- Màn chính vừa một màn hình, không cuộn dọc hay ngang (`useFitHeight` thu nhỏ trang, tối thiểu 0.6). Màn dọc: chỉ danh sách đã chốt được làm trang dài ra. Màn ngang từ 56rem (variant `wide`): hai cột, hòm bên trái, chọn buổi và danh sách đã chốt bên phải; danh sách cuộn trong ô của nó.
 
 - Trang trí ở viền và nền, không che nội dung; tên món luôn dễ đọc.
 - `prefers-reduced-motion`: tắt hết chuyển động, bỏ dải chạy, hiện thẳng kết quả.
