@@ -42,9 +42,9 @@ export function App() {
 
   useEffect(() => setAudioMuted(muted), [muted])
 
-  // Tải trước ảnh của buổi đang chọn để dải thẻ không bị trống lúc quay.
   const pageRef = useFitHeight<HTMLDivElement>()
 
+  // Tải trước ảnh của buổi đang chọn để dải thẻ không bị trống lúc quay.
   useEffect(() => {
     if (!savedCountry) return
     for (const food of pool) if (food.image) new Image().src = food.image
@@ -53,7 +53,7 @@ export function App() {
   return (
     <>
       <Decor />
-      <div ref={pageRef} className="mx-auto flex w-full min-h-dvh max-w-3xl flex-col big:max-w-6xl px-3 pt-3 pb-4 sm:px-8 wide:max-w-5xl">
+      <div ref={pageRef} className="mx-auto flex w-full min-h-dvh max-w-3xl flex-col big:max-w-6xl px-3 pt-3 pb-4 sm:px-8 wide:max-w-6xl">
         <header className="page-header relative z-20 flex items-center justify-between">
           <button
             type="button"
@@ -68,39 +68,36 @@ export function App() {
         </header>
 
         <main className="my-auto pt-3">
-          <div className="pointer-events-none relative z-10 -mx-2 sm:-mx-8 big:-mt-15 wide:mt-0">
+          <div className="pointer-events-none relative z-10 -mx-2 sm:-mx-8 big:-mt-15">
             <Roof />
           </div>
           <div className="pavilion">
             <h1 className="plaque">Hôm nay ăn gì?</h1>
 
-            <div className="controls">
-              <MealPicker
-                value={meal}
-                disabled={spinning}
-                getPick={getPick}
-                onChange={(next) => {
-                  setMeal(next)
-                  setPoolChanged(true)
-                }}
-              />
-              <KindPicker
-                value={kind}
-                disabled={spinning}
-                onChange={(next) => {
-                  setKind(next)
-                  setPoolChanged(true)
-                }}
-              />
-            </div>
+            <MealPicker
+              value={meal}
+              disabled={spinning}
+              getPick={getPick}
+              onChange={(next) => {
+                setMeal(next)
+                setPoolChanged(true)
+              }}
+            />
+            <KindPicker
+              value={kind}
+              disabled={spinning}
+              onChange={(next) => {
+                setKind(next)
+                setPoolChanged(true)
+              }}
+            />
 
-            <div className="play">
-              <div className="stage grid h-70 w-full grid-cols-1 place-items-center big:h-84">
-                {phase !== 'idle' && spin ? (
-                  <SpinStrip spin={spin} spinning={spinning} />
-                ) : (
-                  <Chest key={`${country}-${meal}-${kind}`} hop={poolChanged} />
-                )}
+            <div className="stage grid h-70 w-full grid-cols-1 place-items-center big:h-84">
+              {phase !== 'idle' && spin ? (
+                <SpinStrip spin={spin} spinning={spinning} />
+              ) : (
+                <Chest key={`${country}-${meal}-${kind}`} hop={poolChanged} />
+              )}
             </div>
 
             <div className="actions">
@@ -148,11 +145,7 @@ export function App() {
               </span>
             </p>
 
-            </div>
-
-            <div className="picks-slot">
-              <PickList picks={picks} disabled={spinning} onDelete={unpick} />
-            </div>
+            <PickList picks={picks} disabled={spinning} onDelete={unpick} />
           </div>
           <div className="pavilion-base" />
         </main>
