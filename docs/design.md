@@ -48,7 +48,7 @@ UI tiếng Việt, mobile-first, tươi sáng như sảnh chính của game cổ
 
 ## Nguyên tắc
 
-- Màn chính vừa một màn hình, không cuộn dọc hay ngang (`useFitHeight` thu nhỏ trang, tối thiểu 0.6). Màn dọc: chỉ danh sách đã chốt được làm trang dài ra. Màn ngang từ 56rem (variant `wide`): hai cột, hòm bên trái, chọn buổi và danh sách đã chốt bên phải; danh sách cuộn trong ô của nó.
+- Màn chính vừa một màn hình, không cuộn dọc hay ngang (`useFitHeight` thu nhỏ trang, tối thiểu 0.6). Chỉ danh sách đã chốt được làm trang dài ra. Luôn một cột; màn ngang từ 56rem (variant `wide`) lầu gác rộng tới `max-w-6xl` để dải quay hiện nhiều món sắp tới.
 
 - Trang trí ở viền và nền, không che nội dung; tên món luôn dễ đọc.
 - `prefers-reduced-motion`: tắt hết chuyển động, bỏ dải chạy, hiện thẳng kết quả.

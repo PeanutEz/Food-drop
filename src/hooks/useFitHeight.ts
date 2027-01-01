@@ -21,9 +21,7 @@ export function useFitHeight<T extends HTMLElement>() {
         const margin = child.tagName === 'MAIN' ? 0 : parseFloat(getComputedStyle(child).marginTop)
         height += child.offsetHeight + margin
       }
-      // Ở màn ngang danh sách nằm trong ô riêng (absolute), không cộng vào chiều cao trang.
-      const list = page.querySelector<HTMLElement>('[data-scrollable]')
-      if (list && getComputedStyle(list).position !== 'absolute') height -= list.offsetHeight
+      height -= page.querySelector<HTMLElement>('[data-scrollable]')?.offsetHeight ?? 0
       const scale = Math.max(MIN_SCALE, Math.min(1, window.innerHeight / (height + 2)))
       page.style.zoom = String(scale)
       page.style.minHeight = `${100 / scale}dvh`

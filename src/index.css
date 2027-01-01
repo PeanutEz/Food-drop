@@ -3,7 +3,7 @@
 
 /* Phóng to khi màn hình đủ rộng và đủ cao; màn hình thấp giữ cỡ thường để không phải cuộn mới thấy dải thẻ. */
 @custom-variant big (@media (width >= 64rem) and (height >= 58rem));
-/* Màn hình ngang: hai cột. Khai báo sau `big` để thắng khi cả hai cùng đúng. */
+/* Màn hình ngang: lầu gác rộng ra để dải quay hiện nhiều món sắp tới. Khai báo sau `big` để thắng khi cả hai cùng đúng. */
 @custom-variant wide (@media (orientation: landscape) and (width >= 56rem));
 
 /* `static`: luôn xuất đủ biến vì data/config.ts và SVG dùng qua var(). */
@@ -184,66 +184,6 @@ fieldset:disabled label {
   border-radius: 0 0 6px 6px;
   background: linear-gradient(var(--color-malachite), var(--color-malachite-deep));
   box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.35), 0 8px 12px rgb(20 58 71 / 0.35);
-}
-
-/* Màn dọc: mọi khối xếp một cột như nhau. */
-.controls,
-.play {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  width: 100%;
-}
-
-.picks-slot {
-  display: contents;
-}
-
-/* Màn ngang: hòm bên trái, chọn buổi và danh sách đã chốt bên phải. */
-@media (orientation: landscape) and (width >= 56rem) {
-  .pavilion {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto auto auto minmax(0, 1fr);
-    align-items: start;
-    justify-items: center;
-    column-gap: 1.5rem;
-  }
-
-  /* Dải hoạ tiết và biển ngạch trải hết hai cột. */
-  .pavilion::before {
-    grid-area: 1 / 1 / auto / -1;
-    justify-self: stretch;
-  }
-
-  .plaque {
-    grid-area: 2 / 1 / auto / -1;
-  }
-
-  .play {
-    grid-area: 3 / 1 / span 2;
-    align-self: center;
-  }
-
-  .controls {
-    grid-area: 3 / 2;
-  }
-
-  /* Danh sách cuộn trong ô của nó, không làm trang dài ra. */
-  .picks-slot {
-    display: block;
-    position: relative;
-    grid-area: 4 / 2;
-    align-self: stretch;
-    justify-self: stretch;
-  }
-
-  .picks-slot > section {
-    position: absolute;
-    inset: 0;
-    overflow: hidden auto;
-  }
 }
 
 /* Đủ rộng thì hai nút ở đầu trang ra hai góc màn hình, nhường chiều cao cho lầu gác. */
