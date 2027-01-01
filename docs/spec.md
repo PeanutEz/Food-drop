@@ -39,15 +39,15 @@ Buổi/nước nào thiếu bậc thì chia lại tỉ lệ cho các bậc còn 
 
 ## Dữ liệu
 
-- File `foods.ts`, kiểu: `{ id, name, zhName, pinyin, country, kind, meals[], rarity, emoji, image? }`.
+- File `foods.ts`, kiểu: `{ id, name, enName, zhName, pinyin, country, kind, meals[], rarity, emoji, image? }`.
 - Mỗi tổ hợp buổi + nước có tối thiểu 15 món ăn và 8 nước uống, đủ 4 bậc (một món dùng được cho nhiều buổi).
-- Món nào cũng có tên tiếng Việt, `zhName` chữ Hán phồn thể và `pinyin` có dấu thanh, mỗi chữ Hán một âm tiết. Âm đọc theo tiếng Hoa ở Đài Loan.
+- Món nào cũng có tên tiếng Việt, `enName` tiếng Anh, `zhName` chữ Hán phồn thể và `pinyin` có dấu thanh, mỗi chữ Hán một âm tiết. Âm đọc theo tiếng Hoa ở Đài Loan.
 - Món phải đúng thói quen ăn thực tế của từng nước theo từng buổi.
 - Thêm nước hoặc món mới chỉ cần sửa file dữ liệu và kiểu `Country`.
 
 ## Âm thanh
 
-- Tiếng "tick" tạo bằng Web Audio API, có nút tắt tiếng.
+- Tiếng "tick" và tiếng trúng món tạo bằng Web Audio API, có nút tắt tiếng. Mỗi độ hiếm một âm sắc riêng; nước uống có thêm tiếng rót sủi bọt ở đầu.
 
 ## Quy ước bổ sung (chi tiết spec gốc chưa nói rõ)
 

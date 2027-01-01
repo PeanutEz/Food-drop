@@ -23,6 +23,11 @@ describe('FOODS', () => {
     expect(new Set(FOODS.map((food) => `${food.country}/${food.name}`)).size).toBe(FOODS.length)
   })
 
+  it('món nào cũng có enName không dấu tiếng Việt', () => {
+    const wrong = FOODS.filter((food) => !/^[A-Za-z]+([ -][A-Za-z]+)*$/.test(food.enName))
+    expect(wrong).toEqual([])
+  })
+
   it('món nào cũng có zhName toàn chữ Hán', () => {
     const wrong = FOODS.filter((food) => !/^\p{Script=Han}+$/u.test(food.zhName))
     expect(wrong).toEqual([])

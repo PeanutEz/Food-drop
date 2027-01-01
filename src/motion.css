@@ -508,3 +508,131 @@ fieldset:enabled .meal:active .meal-disc {
     transform: translateX(2.5rem);
   }
 }
+
+/* ---------- Đèn lồng ---------- */
+
+.lantern {
+  animation: lantern-sway 4.2s ease-in-out infinite alternate;
+}
+
+.lantern + .lantern {
+  animation-delay: -2.1s;
+}
+
+@keyframes lantern-sway {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+.lantern-glow {
+  animation: flicker 2.3s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+  from {
+    opacity: 0.45;
+  }
+  40% {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0.7;
+  }
+}
+
+/* ---------- Bụi vàng quanh rương ---------- */
+
+.stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.stage:has(> .chest)::before,
+.stage:has(> .chest)::after {
+  content: '';
+  position: absolute;
+  bottom: 22%;
+  left: 50%;
+  z-index: 1;
+  width: 5px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow:
+    -132px -6px var(--color-gold),
+    -96px -58px 0 -1px var(--color-gold),
+    -38px -112px 0 -1px var(--color-gold),
+    44px -130px var(--color-gold),
+    104px -70px 0 -1px var(--color-gold),
+    138px -18px var(--color-gold);
+  opacity: 0;
+  pointer-events: none;
+  animation: motes 4.5s ease-in-out infinite;
+}
+
+.stage:has(> .chest)::after {
+  scale: -1 0.75;
+  animation-delay: 2.25s;
+}
+
+@keyframes motes {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  45% {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-2.5rem);
+  }
+}
+
+/* ---------- Ánh vàng bùng ra lúc mở hòm ---------- */
+
+.strip-frame::before {
+  content: '';
+  position: absolute;
+  inset: -20% 5%;
+  z-index: 1;
+  background: radial-gradient(closest-side, var(--color-silk), var(--color-gold) 40%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  animation: open-flash 700ms ease-out;
+}
+
+@keyframes open-flash {
+  from {
+    opacity: 1;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+
+/* ---------- Thẻ Huyền thoại loé sáng ---------- */
+
+.food-card[data-rarity='legendary']::after {
+  background:
+    linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.7) 50%, transparent 60%) 150% 0 / 300% 100% no-repeat;
+  animation: shine 2.4s ease-in-out infinite;
+}
+
+/* ---------- Món đã chốt ---------- */
+
+.pick-photo {
+  box-shadow: 0 4px 8px rgb(20 58 71 / 0.3);
+  transition: transform 220ms var(--spring);
+}
+
+@media (hover: hover) {
+  .pick:hover .pick-photo {
+    transform: scale(1.1) rotate(-4deg);
+  }
+}

@@ -6,6 +6,8 @@ export type Rarity = 'common' | 'good' | 'special' | 'legendary'
 export interface Food {
   id: string
   name: string
+  /** Tên tiếng Anh. */
+  enName: string
   /** Tên tiếng Trung, chữ Hán phồn thể. */
   zhName: string
   /** Phiên âm của `zhName`: mỗi chữ Hán một âm tiết có dấu thanh, cách nhau bằng dấu cách. */

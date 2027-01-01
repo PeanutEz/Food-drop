@@ -22,6 +22,8 @@ interface RarityConfig {
 /** Mã ngôn ngữ của `zhName` và `pinyin`, để trình đọc màn hình đọc đúng. */
 export const ZH_LANG = 'zh-Hant'
 export const PINYIN_LANG = 'zh-Latn-pinyin'
+/** Mã ngôn ngữ của `enName`. */
+export const EN_LANG = 'en'
 
 // Thứ tự khai báo cũng là thứ tự hiển thị.
 export const COUNTRIES: Record<Country, CountryConfig> = {

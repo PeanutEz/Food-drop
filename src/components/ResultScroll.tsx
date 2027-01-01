@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { PINYIN_LANG, RARITIES, ZH_LANG } from '../data/config'
+import { EN_LANG, PINYIN_LANG, RARITIES, ZH_LANG } from '../data/config'
 import type { Food, Rarity } from '../data/types'
 import { FoodImage } from './FoodImage'
 import { ScrollDialog } from './ScrollDialog'
@@ -40,7 +40,7 @@ export function ResultScroll({ food, onRespin, onAccept, onDismiss }: Props) {
   return (
     <ScrollDialog
       labelledBy="result-name"
-      describedBy="result-zh-name result-rarity"
+      describedBy="result-en-name result-zh-name result-rarity"
       onDismiss={onDismiss}
     >
       {(close) => (
@@ -67,6 +67,14 @@ export function ResultScroll({ food, onRespin, onAccept, onDismiss }: Props) {
           >
             {food.name}
           </h2>
+          <p
+            id="result-en-name"
+            lang={EN_LANG}
+            className="brush mt-1 text-xl leading-snug text-balance"
+            style={{ '--delay': '680ms' } as CSSProperties}
+          >
+            {food.enName}
+          </p>
           <p
             id="result-zh-name"
             lang={ZH_LANG}

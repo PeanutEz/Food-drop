@@ -1,5 +1,5 @@
 import { useRef, useState, type CSSProperties } from 'react'
-import { KIND_IDS, KINDS, MEALS, PINYIN_LANG, RARITIES, ZH_LANG } from '../data/config'
+import { EN_LANG, KIND_IDS, KINDS, MEALS, PINYIN_LANG, RARITIES, ZH_LANG } from '../data/config'
 import type { Food, Meal } from '../data/types'
 import { afterExit } from './afterExit'
 import { FoodImage } from './FoodImage'
@@ -35,11 +35,11 @@ export function PickList({ picks, disabled, onDelete }: Props) {
 
   if (picks.length === 0) return null
   return (
-    <section aria-labelledby="picks-title" className="w-full border-t-2 border-gold pt-4">
+    <section data-scrollable aria-labelledby="picks-title" className="w-full border-t-2 border-gold pt-4">
       <h2 ref={titleRef} id="picks-title" tabIndex={-1} className="text-center outline-none font-title text-3xl font-bold big:text-4xl">
         Đã chốt hôm nay
       </h2>
-      <div className="mt-3 grid gap-x-6 big:gap-x-12 big:text-lg gap-y-5 sm:grid-cols-2">
+      <div className="mt-3 grid gap-x-6 big:gap-x-12 big:text-lg gap-y-5 sm:grid-cols-2 wide:grid-cols-1">
         {KIND_IDS.map((kind) => {
           const items = picks.filter((item) => item.food.kind === kind)
           return (
@@ -48,7 +48,7 @@ export function PickList({ picks, disabled, onDelete }: Props) {
                 {KINDS[kind].label} ({items.length})
               </h3>
               {items.length === 0 ? <p className="mt-2 text-sm">Chưa chốt món nào.</p> : null}
-              <ul className="mt-2 max-h-80 overflow-x-hidden overflow-y-auto">
+              <ul className="mt-2 max-h-80 overflow-x-hidden overflow-y-auto wide:max-h-none">
                 {items.map((item) => {
                   const { food, meal } = item
                   const key = `${meal}-${food.id}`
@@ -62,6 +62,9 @@ export function PickList({ picks, disabled, onDelete }: Props) {
                           </span>
                           <span className="min-w-0 flex-1">
                             <span className="block leading-snug font-semibold">{food.name}</span>
+                            <span lang={EN_LANG} className="block text-sm leading-snug big:text-base">
+                              {food.enName}
+                            </span>
                             <span className="block font-han leading-snug">
                               <span lang={ZH_LANG} className="mr-1.5 inline-block font-semibold">
                                 {food.zhName}
